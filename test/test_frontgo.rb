@@ -93,6 +93,61 @@ class TestFrontgo < Minitest::Test
     end
   end
 
+  def test_create_hosted_checkout
+    VCR.use_cassette("create_hosted_checkout") do
+      response = client.create_hosted_checkout({
+        products: [
+          {
+            name: "Framework 13 Laptop",
+            productId: "P-1",
+            quantity: "1",
+            rate: 1500,
+            discount: 0,
+            tax: 0,
+            amount: 1500
+          }
+        ],
+        orderSummary: {
+          subTotal: "1500.00",
+          totalTax: "0.00",
+          totalDiscount: "0.00",
+          shippingCost: "0.00",
+          grandTotal: "1500.00"
+        },
+        customerDetails: {
+          type: "private",
+          countryCode: "+47",
+          msisdn: "46567468",
+          email: "kari.nordmann@example.com",
+          name: "Kari Nordmann",
+          preferredLanguage: "en",
+          personalNumber: "12345678901",
+          address: {
+            street: "Luramyrveien 65",
+            zip: "4313",
+            city: "Sandnes",
+            country: "NO"
+          }
+        },
+        callback: {
+          callbackUrl: "https://www.frontpayment.no/callback",
+          success: "https://www.frontpayment.no/success",
+          failure: "https://www.frontpayment.no/failure"
+        }
+      })
+
+      assert response.success?
+
+      response.body.tap do |body|
+        assert_equal "OK", body["status_message"]
+        assert_equal true, body["is_data"]
+
+        assert_match(/^ODR\d+$/, body.dig("data", "orderUuid"))
+        assert_match(/^https:\/\//, body.dig("data", "paymentUrl"))
+      end
+    end
+  end
+
   def test_demo_base_url
     demo_client = Frontgo::Client.new(key: client_key, demo: true)
     assert_equal "https://demo-api.frontpayment.no/api/v1/", demo_client.url_prefix.to_s

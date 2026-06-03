@@ -9,6 +9,7 @@ require_relative "frontgo/customer"
 require_relative "frontgo/refund"
 require_relative "frontgo/terminal"
 require_relative "frontgo/credit"
+require_relative "frontgo/hosted_checkout"
 require "faraday"
 
 module Frontgo
@@ -23,6 +24,7 @@ module Frontgo
     include Refund
     include Terminal
     include Credit
+    include HostedCheckout
 
     # Initializes the client.
     #

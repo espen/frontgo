@@ -27,6 +27,14 @@ client.create_session_for_one_time_payment_link({
   callback: { success: "https://example.com/success", failure: "https://example.com/failure" }
 })
 
+# Create a hosted checkout payment link
+client.create_hosted_checkout({
+  products: [{ name: "Product", rate: 1000, tax: 25, amount: 1250 }],
+  orderSummary: { subTotal: 1000, totalTax: 250, grandTotal: 1250 },
+  customerDetails: { type: "private", name: "John Doe", email: "john@example.com" },
+  callback: { success: "https://example.com/success", failure: "https://example.com/failure" }
+})
+
 # Get order status
 client.get_order_status_by_uuid("ODR123456789")
 

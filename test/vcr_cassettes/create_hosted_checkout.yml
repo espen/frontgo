@@ -1,0 +1,46 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://demo-api.frontpayment.no/api/v1/connect/hosted/orders/payment-link/create
+    body:
+      encoding: UTF-8
+      string: '{"products":[{"name":"Framework 13 Laptop","productId":"P-1","quantity":"1","rate":1500,"discount":0,"tax":0,"amount":1500}],"orderSummary":{"subTotal":"1500.00","totalTax":"0.00","totalDiscount":"0.00","shippingCost":"0.00","grandTotal":"1500.00"},"customerDetails":{"type":"private","countryCode":"+47","msisdn":"46567468","email":"kari.nordmann@example.com","name":"Kari
+        Nordmann","preferredLanguage":"en","personalNumber":"12345678901","address":{"street":"Luramyrveien
+        65","zip":"4313","city":"Sandnes","country":"NO"}},"callback":{"callbackUrl":"https://www.frontpayment.no/callback","success":"https://www.frontpayment.no/success","failure":"https://www.frontpayment.no/failure"}}'
+    headers:
+      Authorization:
+      - "<AUTH>"
+      User-Agent:
+      - Faraday v2.13.2
+      Content-Type:
+      - application/json
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      server:
+      - nginx/1.24.0 (Ubuntu)
+      content-type:
+      - application/json
+      transfer-encoding:
+      - chunked
+      connection:
+      - keep-alive
+      cache-control:
+      - no-cache, private
+      date:
+      - Mon, 28 Jul 2025 21:42:11 GMT
+      x-ratelimit-limit:
+      - '240'
+      x-ratelimit-remaining:
+      - '238'
+      access-control-allow-origin:
+      - "*"
+    body:
+      encoding: UTF-8
+      string: '{"status_code":201,"status_message":"OK","message":"Payment Link Created
+        Successfully","is_data":true,"data":{"orderUuid":"ODR1649249709","customerUuid":"CSRT3774619516","paymentUrl":"https:\/\/demo.frontpayment.no\/hosted-checkout\/ODR1649249709"}}'
+  recorded_at: Mon, 28 Jul 2025 21:42:11 GMT
+recorded_with: VCR 6.3.1
